@@ -25,6 +25,16 @@ The plugin extends the functionality of BTCPay Server, a self-hosted cryptocurre
 - BTCPay Server: Make sure you have a running instance of BTCPay Server. You can find more information and installation instructions [here](https://docs.btcpayserver.org/).
 - A compatible wallet for each chain you want to use (e.g., Ledger, MetaMask, TrustWallet...) to generate and manage addresses for receiving USDt payments.
 
+### Receiving addresses
+
+The plugin asks for public addresses only. It never needs a private key or a seed phrase, and it cannot spend from the addresses. It reserves one address for each open invoice and matches incoming USDt to it, so add several distinct addresses and do not use them for anything else.
+
+Spending happens later, in your own wallet, and it depends on how that wallet holds the keys:
+
+- An address from any wallet works for receiving, including a TRON account whose permissions require several signatures. The plugin does not read account permissions.
+- Before you add an address, make sure that you can sign for it. The plugin checks only that the address is valid.
+- On TRON, each address needs its own energy and bandwidth, or TRX to burn for them, before you can move the USDt out. Received USDt does not pay for that. An address that has never received TRX also has to be activated first. A transaction with several signatures costs 1 TRX more.
+
 ### TRON node requirements
 
 The default public TRON node is provided for demonstration and testing only. It is not suitable for production because its availability and rate limits are outside your control and may delay payment detection.
